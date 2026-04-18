@@ -1,0 +1,25 @@
+[package]
+name = "computer_graphics_exercise"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "1_draw_line_cube_ppm"
+path = "src/bin/1_draw_line_cube/draw_line_cube_ppm.rs"
+
+[[bin]]
+name = "1_draw_line_cube_wgpu"
+path = "src/bin/1_draw_line_cube/draw_line_cube_wgpu.rs"
+
+[dependencies]
+winit = { version = "0.30" }
+pollster = { version = "0.4" }
+wgpu = { version = "29" }
+bytemuck = { version = "1" }
+image = { version = "0.25" }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
